@@ -1,0 +1,129 @@
+{
+  "title": {
+    "text": "Investment scams dominate the loss landscape",
+    "subtitle": "Top 5 scam types by combined loss in 2025"
+  },
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "data/top5_scams.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.year == 2025"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 5,
+        "opacity": 0.3,
+        "color": "#91a7ff"
+      },
+      "encoding": {
+        "y": {
+          "field": "scam_type",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "field": "loss_aud_million",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 260,
+        "color": "#f97316"
+      },
+      "encoding": {
+        "y": {
+          "field": "scam_type",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "loss_aud_million",
+          "type": "quantitative",
+          "title": "Losses (AUD millions)"
+        },
+        "tooltip": [
+          {
+            "field": "scam_type",
+            "title": "Scam type"
+          },
+          {
+            "field": "loss_aud_million",
+            "title": "Losses (AUD m)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontWeight": "bold",
+        "color": "#132238"
+      },
+      "encoding": {
+        "y": {
+          "field": "scam_type",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "loss_aud_million",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "loss_aud_million",
+          "type": "quantitative",
+          "format": "$.1f"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

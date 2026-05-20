@@ -1,0 +1,79 @@
+{
+  "title": {
+    "text": "Most confirmed proactive engagements were lower-level compromises",
+    "subtitle": "Severity of confirmed incidents from ASD ACSC proactive notifications"
+  },
+  "width": "container",
+  "height": 260,
+  "data": {
+    "url": "data/proactive_engagements.csv"
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 6
+  },
+  "encoding": {
+    "x": {
+      "field": "incidents",
+      "type": "quantitative",
+      "title": "Confirmed incidents"
+    },
+    "y": {
+      "field": "severity",
+      "type": "nominal",
+      "sort": {
+        "field": "severity_order"
+      },
+      "title": null
+    },
+    "color": {
+      "field": "severity_order",
+      "type": "ordinal",
+      "legend": null,
+      "scale": {
+        "scheme": "redyellowgreen",
+        "reverse": true
+      }
+    },
+    "tooltip": [
+      {
+        "field": "severity"
+      },
+      {
+        "field": "incidents"
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+incident_type,share_percent,plain_mitigation
+Compromised asset/network/infrastructure,50,Update and harden internet-facing network devices
+Compromised account/credentials,42,Use phishing-resistant MFA and remove inactive accounts
+Ransomware,34,Back up data and keep systems patched

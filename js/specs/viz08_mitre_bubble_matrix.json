@@ -1,0 +1,96 @@
+{
+  "title": {
+    "text": "Phishing sits at the centre of the observed technique pattern",
+    "subtitle": "Top 10 MITRE ATT&CK techniques observed by ASD ACSC, FY2024-25"
+  },
+  "width": "container",
+  "height": 390,
+  "data": {
+    "url": "data/mitre_top10.csv"
+  },
+  "mark": {
+    "type": "circle",
+    "opacity": 0.86,
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+  "encoding": {
+    "x": {
+      "field": "tactic",
+      "type": "nominal",
+      "title": "MITRE tactic",
+      "axis": {
+        "labelAngle": -25
+      }
+    },
+    "y": {
+      "field": "technique",
+      "type": "nominal",
+      "sort": "-size",
+      "title": null
+    },
+    "size": {
+      "field": "prevalence_percent",
+      "type": "quantitative",
+      "title": "Prevalence (%)",
+      "scale": {
+        "range": [
+          100,
+          1800
+        ]
+      }
+    },
+    "color": {
+      "field": "prevalence_percent",
+      "type": "quantitative",
+      "title": "Prevalence (%)",
+      "scale": {
+        "scheme": "purples"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "technique"
+      },
+      {
+        "field": "tactic"
+      },
+      {
+        "field": "prevalence_percent",
+        "title": "Prevalence (%)"
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

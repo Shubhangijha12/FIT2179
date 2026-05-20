@@ -1,0 +1,6 @@
+severity,incidents,severity_order
+Extensive compromise,8,1
+Isolated compromise,75,2
+Coordinated low-level malicious attack,0,3
+Low-level malicious attack,108,4
+Unsuccessful low-level malicious attack,19,5

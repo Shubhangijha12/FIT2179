@@ -1,0 +1,99 @@
+{
+  "title": {
+    "text": "DoS/DDoS reports are concentrated in public administration and safety",
+    "subtitle": "Top 5 reporting sectors for DoS/DDoS incidents"
+  },
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "data/ddos_sectors.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 70,
+        "outerRadius": 130,
+        "cornerRadius": 4
+      },
+      "encoding": {
+        "theta": {
+          "field": "share_percent",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "sector",
+          "type": "nominal",
+          "title": null
+        },
+        "tooltip": [
+          {
+            "field": "sector"
+          },
+          {
+            "field": "share_percent",
+            "title": "Share (%)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "color": "#132238"
+      },
+      "encoding": {
+        "text": {
+          "value": "60%"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": 26,
+        "fontSize": 12,
+        "color": "#516173"
+      },
+      "encoding": {
+        "text": {
+          "value": "Public admin"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

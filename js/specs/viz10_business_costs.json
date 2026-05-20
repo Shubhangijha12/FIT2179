@@ -1,0 +1,129 @@
+{
+  "title": {
+    "text": "Large businesses report much higher average cybercrime costs",
+    "subtitle": "Average self-reported cost per cybercrime report, FY2024-25"
+  },
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "data/business_costs.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 4,
+        "opacity": 0.35,
+        "color": "#a78bfa"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "field": "average_cost_aud",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "segment",
+          "type": "nominal",
+          "sort": "x",
+          "title": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 240,
+        "filled": true,
+        "color": "#7c3aed"
+      },
+      "encoding": {
+        "x": {
+          "field": "average_cost_aud",
+          "type": "quantitative",
+          "title": "Average cost (AUD)",
+          "axis": {
+            "format": "$,.0f"
+          }
+        },
+        "y": {
+          "field": "segment",
+          "type": "nominal",
+          "sort": "x"
+        },
+        "tooltip": [
+          {
+            "field": "segment"
+          },
+          {
+            "field": "average_cost_aud",
+            "title": "Average cost",
+            "format": "$,.0f"
+          },
+          {
+            "field": "change_percent",
+            "title": "Change from previous year (%)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "average_cost_aud",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "segment",
+          "type": "nominal",
+          "sort": "x"
+        },
+        "text": {
+          "field": "average_cost_aud",
+          "type": "quantitative",
+          "format": "$,.0f"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

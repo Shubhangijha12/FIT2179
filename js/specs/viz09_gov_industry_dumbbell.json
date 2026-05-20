@@ -1,0 +1,122 @@
+{
+  "title": {
+    "text": "Government reports show higher prevalence across shared top techniques",
+    "subtitle": "Selected techniques appearing in both government and industry top-10 lists"
+  },
+  "width": "container",
+  "height": 290,
+  "layer": [
+    {
+      "data": {
+        "url": "data/gov_industry_mitre.csv"
+      },
+      "transform": [
+        {
+          "pivot": "group",
+          "value": "prevalence_percent",
+          "groupby": [
+            "technique"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 4,
+        "opacity": 0.3,
+        "color": "#6b7280"
+      },
+      "encoding": {
+        "y": {
+          "field": "technique",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "field": "Industry",
+          "type": "quantitative",
+          "title": "Prevalence (%)"
+        },
+        "x2": {
+          "field": "Government"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/gov_industry_mitre.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 135
+      },
+      "encoding": {
+        "y": {
+          "field": "technique",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "prevalence_percent",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "range": [
+              "#ef4444",
+              "#2563eb"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "technique"
+          },
+          {
+            "field": "group"
+          },
+          {
+            "field": "prevalence_percent",
+            "title": "Prevalence (%)"
+          }
+        ]
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

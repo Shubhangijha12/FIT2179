@@ -1,0 +1,44 @@
+HAND-DRAW THIS SKETCH ON PAPER, THEN TAKE A PHOTO OR SCAN IT.
+Do not create the sketch digitally, because the assignment rubric gives 0 for a digitally created sketch.
+
+Sketch title:
+Australia's Scam and Cybercrime Pressure Points
+
+Use one A4 page in portrait or landscape. Divide it into 5 clear sections.
+
+Section 1: Hero/header
+- Big title at top.
+- Three KPI boxes: $2.18b losses, 481,523 reports, 84,700+ cybercrime reports.
+- Short sentence: "Fewer reports do not mean low harm."
+
+Section 2: National scam-loss story
+- Wide line/area chart: combined losses from 2021 to 2025.
+- Two smaller charts underneath:
+  - Lollipop chart: Top 5 scams by 2025 loss.
+  - Slope chart: Top 5 scams, 2024 vs 2025.
+
+Section 3: Map
+- Wide Australia map.
+- Circle markers over state capitals.
+- Bigger circles for QLD, VIC and NSW.
+- Annotation: "Reporting clusters in the eastern states."
+
+Section 4: Who is under pressure?
+- Two side-by-side charts:
+  - Monthly line chart of incidents.
+  - Ranked bar chart of top reporting sectors.
+- One full-width heatmap below: audience x threat type.
+
+Section 5: Techniques and takeaways
+- Bubble matrix for MITRE techniques.
+- Dumbbell chart comparing government vs industry.
+- Cost lollipop chart.
+- Annotated bar chart for C3+ incident mitigation themes.
+- Bottom strip: Stop / Check / Protect.
+
+Make it clean:
+- Use headings.
+- Draw boxes around sections.
+- Label every chart.
+- Use arrows or short annotations.
+- Show that the page scrolls vertically.

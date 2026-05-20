@@ -1,0 +1,77 @@
+{
+  "title": {
+    "text": "Government is the clearest reporting hotspot",
+    "subtitle": "Top 10 sectors from cyber security incidents reported to ASD ACSC"
+  },
+  "width": "container",
+  "height": 340,
+  "data": {
+    "url": "data/sector_reporting.csv"
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 5
+  },
+  "encoding": {
+    "y": {
+      "field": "sector",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "share_percent",
+      "type": "quantitative",
+      "title": "Share of incidents (%)"
+    },
+    "color": {
+      "field": "share_percent",
+      "type": "quantitative",
+      "legend": null,
+      "scale": {
+        "scheme": "tealblues"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "sector"
+      },
+      {
+        "field": "share_percent",
+        "title": "Share (%)"
+      }
+    ]
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

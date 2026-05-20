@@ -1,0 +1,11 @@
+technique,group,prevalence_percent
+Phishing,Government,52
+Phishing,Industry,25
+Compromise Accounts,Government,39
+Compromise Accounts,Industry,24
+Gather Victim Identity Information,Government,38
+Gather Victim Identity Information,Industry,23
+User Execution,Government,22
+User Execution,Industry,10
+Network Denial of Service,Government,15
+Network Denial of Service,Industry,10

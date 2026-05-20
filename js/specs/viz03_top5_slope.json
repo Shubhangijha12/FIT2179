@@ -1,0 +1,138 @@
+{
+  "title": {
+    "text": "The loss mix changed: payment redirection and phishing rose while investment fell",
+    "subtitle": "Top 5 scam losses, 2024 compared with 2025"
+  },
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "data/top5_scams.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 3,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "loss_aud_million",
+          "type": "quantitative",
+          "title": "Losses (AUD millions)"
+        },
+        "color": {
+          "field": "scam_type",
+          "type": "nominal",
+          "title": "Scam type"
+        },
+        "detail": {
+          "field": "scam_type"
+        },
+        "tooltip": [
+          {
+            "field": "scam_type"
+          },
+          {
+            "field": "year"
+          },
+          {
+            "field": "loss_aud_million",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "loss_aud_million",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "scam_type",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year == 2025"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "loss_aud_million",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "scam_type"
+        },
+        "color": {
+          "field": "scam_type",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

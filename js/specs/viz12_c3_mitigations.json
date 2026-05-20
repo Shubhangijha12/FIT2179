@@ -1,0 +1,102 @@
+{
+  "title": {
+    "text": "The highest-severity incidents point to three practical defence priorities",
+    "subtitle": "Top C3-and-above incident types and associated mitigation themes"
+  },
+  "width": "container",
+  "height": 280,
+  "data": {
+    "url": "data/c3_incidents.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 8,
+        "height": 22,
+        "color": "#0f766e"
+      },
+      "encoding": {
+        "y": {
+          "field": "incident_type",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "title": "Share of C3+ incidents (%)"
+        },
+        "tooltip": [
+          {
+            "field": "incident_type"
+          },
+          {
+            "field": "share_percent",
+            "title": "Share (%)"
+          },
+          {
+            "field": "plain_mitigation",
+            "title": "Mitigation theme"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "color": "#132238"
+      },
+      "encoding": {
+        "y": {
+          "field": "incident_type",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "share_percent",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "plain_mitigation"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

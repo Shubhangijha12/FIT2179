@@ -1,0 +1,13 @@
+audience,threat,share_percent,rank
+Critical infrastructure,Compromised asset/network/infrastructure,55,1
+Critical infrastructure,DoS/DDoS,23,2
+Critical infrastructure,Compromised account/credentials,19,3
+Government,Compromised asset/network/infrastructure,37,1
+Government,DoS/DDoS,16,2
+Government,Malware infection,15,3
+Business,Email compromise with no financial loss,19,1
+Business,Business email compromise with loss,15,2
+Business,Identity fraud,11,3
+Individuals,Identity fraud,30,1
+Individuals,Online shopping fraud,13,2
+Individuals,Online banking fraud,10,3

@@ -1,0 +1,110 @@
+{
+  "title": {
+    "text": "The main threat changes depending on who is being targeted",
+    "subtitle": "Top 3 reported threat/incident types by audience"
+  },
+  "width": "container",
+  "height": 420,
+  "data": {
+    "url": "data/threats_by_audience.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 4
+      },
+      "encoding": {
+        "x": {
+          "field": "audience",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "threat",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "color": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "title": "Share (%)",
+          "scale": {
+            "scheme": "orangered"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "audience"
+          },
+          {
+            "field": "threat"
+          },
+          {
+            "field": "share_percent",
+            "title": "Share (%)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontWeight": "bold",
+        "color": "#132238"
+      },
+      "encoding": {
+        "x": {
+          "field": "audience",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "threat",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "text": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

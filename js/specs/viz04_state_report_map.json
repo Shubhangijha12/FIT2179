@@ -1,0 +1,149 @@
+{
+  "title": {
+    "text": "Cybercrime reporting clusters in the eastern states",
+    "subtitle": "Share of ReportCyber cybercrime reports by jurisdiction, FY2024-25"
+  },
+  "width": "container",
+  "height": 430,
+  "projection": {
+    "type": "mercator",
+    "center": [
+      134,
+      -28
+    ],
+    "scale": 680,
+    "translate": [
+      380,
+      230
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id == 36 || datum.id == '036'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#edf2f7",
+        "stroke": "#b8c2cc",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "data/state_reports.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "opacity": 0.88,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "title": "Share of reports (%)",
+          "scale": {
+            "range": [
+              90,
+              1600
+            ]
+          }
+        },
+        "color": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "title": "Share of reports (%)",
+          "scale": {
+            "scheme": "blues"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State/territory"
+          },
+          {
+            "field": "share_percent",
+            "title": "Share of reports (%)"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/state_reports.csv"
+      },
+      "mark": {
+        "type": "text",
+        "dy": -16,
+        "fontWeight": "bold",
+        "fontSize": 11,
+        "color": "#132238"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "short_state"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

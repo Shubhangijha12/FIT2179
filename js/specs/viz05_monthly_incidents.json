@@ -1,0 +1,128 @@
+{
+  "title": {
+    "text": "Incidents peaked early in the financial year, then eased before May",
+    "subtitle": "ASD ACSC cyber security incidents responded to by month, FY2024-25"
+  },
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "data/monthly_incidents.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "interpolate": "monotone",
+        "opacity": 0.2,
+        "color": "#06b6d4"
+      },
+      "encoding": {
+        "x": {
+          "field": "month",
+          "type": "ordinal",
+          "sort": {
+            "field": "month_order"
+          },
+          "axis": {
+            "labelAngle": 0
+          },
+          "title": null
+        },
+        "y": {
+          "field": "incidents",
+          "type": "quantitative",
+          "title": "Incidents"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone",
+        "strokeWidth": 3,
+        "color": "#0891b2"
+      },
+      "encoding": {
+        "x": {
+          "field": "month",
+          "type": "ordinal",
+          "sort": {
+            "field": "month_order"
+          }
+        },
+        "y": {
+          "field": "incidents",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "month"
+          },
+          {
+            "field": "incidents"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.incidents >= 125 || datum.incidents <= 80"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "month",
+          "type": "ordinal",
+          "sort": {
+            "field": "month_order"
+          }
+        },
+        "y": {
+          "field": "incidents",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "incidents"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}

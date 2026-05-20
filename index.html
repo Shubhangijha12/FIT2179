@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Australia's Scam and Cybercrime Pressure Points | FIT2179 Data Visualisation 2</title>
+  <meta name="description"
+    content="A FIT2179 Data Visualisation 2 project using Vega-Lite to explore Australian scam losses and cybercrime reporting patterns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="page-shell">
+      <div class="eyebrow">FIT2179 Data Visualisation 2 · Vega-Lite</div>
+      <h1>Australia is reporting fewer scams, but the harm is still heavy.</h1>
+      <p>
+        This visual story combines scam-loss data from the National Anti-Scam Centre with cyber incident data from ASD's
+        Australian Cyber Security Centre. It is designed for an average Australian reader who wants to understand where
+        scams and cybercrime are hitting hardest, without needing cyber-security expertise.
+      </p>
+      <div class="hero-grid">
+        <div class="kpi-grid" aria-label="Key numbers">
+          <div class="kpi-card"><strong>$2.18b</strong><span>Combined scam losses reported in 2025.</span></div>
+          <div class="kpi-card"><strong>481,523</strong><span>Scam reports across the combined reporting sources.</span>
+          </div>
+          <div class="kpi-card"><strong>84,700+</strong><span>Cybercrime reports received by ReportCyber in
+              FY2024-25.</span></div>
+        </div>
+        <aside class="callout-card">
+          <h2>The message</h2>
+          <p>Australia's visible scam count is not the whole story. Losses remain concentrated, cybercrime reporting is
+            uneven across states and sectors, and simple defensive actions still matter.</p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section page-shell">
+      <div class="section-heading">
+        <h2>1. The national scam-loss story</h2>
+        <p>The first section sets the context: reported losses have fallen from the 2022 peak, but the latest combined
+          figure still sits above $2 billion. The following diagrams highlight both the trend and the scam types driving
+          losses.</p>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card wide">
+          <h3>Longitudinal context</h3>
+          <p class="note">Line + area chart to support a quick temporal comparison.</p>
+          <div id="vis-loss-trend" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>2025 loss ranking</h3>
+          <p class="note">Lollipop chart uses position and length for ordered monetary values.</p>
+          <div id="vis-top5-lollipop" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Year-to-year shift</h3>
+          <p class="note">Slope chart makes the direction of change easy to compare.</p>
+          <div id="vis-top5-slope" class="vis"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-shell">
+      <div class="section-heading">
+        <h2>2. Where cybercrime is reported</h2>
+        <p>The map moves the story from national totals to place. A proportional-symbol map is used because the data is
+          jurisdiction share, not a continuous physical surface.</p>
+      </div>
+      <div class="chart-grid single">
+        <article class="chart-card wide">
+          <h3>Jurisdiction reporting pattern</h3>
+          <p class="note">Circle size and colour both encode the share of cybercrime reports by state or territory.</p>
+          <div id="vis-state-map" class="vis"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-shell">
+      <div class="section-heading">
+        <h2>3. Who is under pressure?</h2>
+        <p>Cyber harm is not evenly spread across time, sectors or user groups. This section uses varied idioms to show
+          seasonality, sector concentration and the changing threat mix.</p>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>Monthly response load</h3>
+          <p class="note">Area + line chart shows the shape of incident response across the financial year.</p>
+          <div id="vis-monthly" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Top reporting sectors</h3>
+          <p class="note">Ranked bar chart supports precise comparison across many categories.</p>
+          <div id="vis-sectors" class="vis"></div>
+        </article>
+        <article class="chart-card wide">
+          <h3>Threats by audience</h3>
+          <p class="note">Heatmap reduces repeated labels and makes the highest-risk combinations visually stand out.
+          </p>
+          <div id="vis-threats" class="vis"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-shell">
+      <div class="section-heading">
+        <h2>4. The techniques behind the threat</h2>
+        <p>The next charts translate technical incident language into visual comparisons. The goal is not to train
+          experts, but to show why phishing, stolen credentials and denial-of-service remain repeated patterns.</p>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card wide">
+          <h3>MITRE technique pattern</h3>
+          <p class="note">Bubble matrix combines technique, tactic and prevalence without making the reader scan a dense
+            table.</p>
+          <div id="vis-mitre" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Government vs industry</h3>
+          <p class="note">Dumbbell chart compares the same technique across two reporting groups.</p>
+          <div id="vis-dumbbell" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>DoS/DDoS concentration</h3>
+          <p class="note">Donut chart is used for a small part-to-whole set where one category strongly dominates.</p>
+          <div id="vis-ddos" class="vis"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section page-shell">
+      <div class="section-heading">
+        <h2>5. What should Australians take away?</h2>
+        <p>The final section brings the story back to impact and action: reported costs vary dramatically by victim
+          type, and severe incidents point to practical defence priorities.</p>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>Average reported cost</h3>
+          <p class="note">Dot/lollipop chart shows the large spread between individual and business impacts.</p>
+          <div id="vis-costs" class="vis"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Severe incident priorities</h3>
+          <p class="note">Annotated bar chart links the measure directly to readable mitigation themes.</p>
+          <div id="vis-c3" class="vis"></div>
+        </article>
+        <article class="chart-card wide">
+          <h3>Proactive detection matters</h3>
+          <p class="note">Bar chart shows confirmed incident severities after ASD ACSC proactive notifications.</p>
+          <div id="vis-proactive" class="vis"></div>
+        </article>
+      </div>
+      <div class="story-strip">
+        <article><strong>Stop</strong>
+          <p>Pause before clicking links, sharing codes, or moving money.</p>
+        </article>
+        <article><strong>Check</strong>
+          <p>Verify the sender through a trusted channel, not the message itself.</p>
+        </article>
+        <article><strong>Protect</strong>
+          <p>Use MFA, update devices, back up data and report suspicious activity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sources page-shell">
+      <div class="source-card">
+        <h2>Sources, authorship and notes</h2>
+        <p><strong>Author:</strong> Shubhangi Jha · <strong>Date:</strong> May 2026 · <strong>Created for:</strong>
+          FIT2179 Data Visualisation 2.</p>
+        <ul>
+          <li>National Anti-Scam Centre / Scamwatch, <a
+              href="https://www.scamwatch.gov.au/research-and-resources/targeting-scams-report" target="_blank"
+              rel="noreferrer">Targeting scams report 2025</a>.</li>
+          <li>Australian Signals Directorate, <a
+              href="https://www.cyber.gov.au/about-us/view-all-content/reports-and-statistics/annual-cyber-threat-report-2024-2025"
+              target="_blank" rel="noreferrer">Annual Cyber Threat Report 2024-2025</a>.</li>
+          <li>Base map geometry loaded from the open <a href="https://github.com/topojson/world-atlas" target="_blank"
+              rel="noreferrer">world-atlas TopoJSON</a> package through jsDelivr.</li>
+          <li>Charts were authored in Vega-Lite. Data files and every Vega-Lite JSON specification are available in this
+            GitHub repository.</li>
+          <li>Generative AI acknowledgement: AI assistance was used to draft and organise the initial code structure,
+            narrative wording and chart-spec scaffolding. Final design choices, checking and submission remain the
+            student's responsibility.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page-shell">
+      This page is a scrollable single-page visualisation. It avoids horizontal scrolling on a small laptop screen and
+      keeps downloadable data files small.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

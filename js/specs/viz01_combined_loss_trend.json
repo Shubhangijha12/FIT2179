@@ -1,0 +1,132 @@
+{
+  "title": {
+    "text": "Reported scam losses are lower than the 2022 peak, but still above $2 billion",
+    "subtitle": "Combined losses reported to Scamwatch, ReportCyber, IDCARE, AFCX and ASIC, 2021-2025"
+  },
+  "width": "container",
+  "height": 310,
+  "data": {
+    "url": "data/combined_losses.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "line": false,
+        "opacity": 0.18,
+        "color": "#3a86ff"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "axis": {
+            "labelAngle": 0,
+            "title": null
+          }
+        },
+        "y": {
+          "field": "loss_aud_billion",
+          "type": "quantitative",
+          "title": "Losses (AUD billions)"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 85
+        },
+        "strokeWidth": 3,
+        "color": "#1d4ed8"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "loss_aud_billion",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "loss_aud_billion",
+            "type": "quantitative",
+            "title": "Losses (AUD b)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year == 2022 || datum.year == 2025"
+        },
+        {
+          "calculate": "datum.year == 2022 ? 'Peak: $3.1b' : '2025: $2.18b'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -16,
+        "fontWeight": "bold",
+        "color": "#132238"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "loss_aud_billion",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "gridColor": "#e8edf3",
+      "domainColor": "#ccd5df",
+      "tickColor": "#ccd5df",
+      "labelColor": "#293241",
+      "titleColor": "#293241"
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "orient": "bottom"
+    },
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "font": "Inter, system-ui, sans-serif",
+      "fontSize": 18,
+      "anchor": "start",
+      "color": "#132238",
+      "subtitleColor": "#516173"
+    }
+  }
+}
